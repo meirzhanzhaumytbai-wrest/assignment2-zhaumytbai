@@ -1,0 +1,135 @@
+{
+  "info": {
+    "name": "Assignment 2 - Expenses API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. GET API Info",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/", "host": ["{{baseUrl}}"], "path": [""] }
+      }
+    },
+    {
+      "name": "2. GET All Expenses",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/api/expenses", "host": ["{{baseUrl}}"], "path": ["api", "expenses"] }
+      }
+    },
+    {
+      "name": "3. GET Expenses by Category",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/expenses?category=Food",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "expenses"],
+          "query": [{ "key": "category", "value": "Food" }]
+        }
+      }
+    },
+    {
+      "name": "4. GET Expense by ID",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/api/expenses/1", "host": ["{{baseUrl}}"], "path": ["api", "expenses", "1"] }
+      }
+    },
+    {
+      "name": "5. POST Create Expense",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Coffee\",\n  \"amount\": 1200,\n  \"category\": \"Food\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/api/expenses", "host": ["{{baseUrl}}"], "path": ["api", "expenses"] }
+      }
+    },
+    {
+      "name": "6. PUT Replace Expense",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Updated Coffee\",\n  \"amount\": 1500,\n  \"category\": \"Food\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/api/expenses/1", "host": ["{{baseUrl}}"], "path": ["api", "expenses", "1"] }
+      }
+    },
+    {
+      "name": "7. PATCH Update Expense",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"amount\": 1800\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/api/expenses/1", "host": ["{{baseUrl}}"], "path": ["api", "expenses", "1"] }
+      }
+    },
+    {
+      "name": "8. DELETE Expense",
+      "request": {
+        "method": "DELETE",
+        "url": { "raw": "{{baseUrl}}/api/expenses/1", "host": ["{{baseUrl}}"], "path": ["api", "expenses", "1"] }
+      }
+    },
+    {
+      "name": "Error 1 - Invalid JSON (400)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"title\": \"Broken JSON"
+        },
+        "url": { "raw": "{{baseUrl}}/api/expenses", "host": ["{{baseUrl}}"], "path": ["api", "expenses"] }
+      }
+    },
+    {
+      "name": "Error 2 - Validation Error (400)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        },
+        "url": { "raw": "{{baseUrl}}/api/expenses", "host": ["{{baseUrl}}"], "path": ["api", "expenses"] }
+      }
+    },
+    {
+      "name": "Error 3 - Record Not Found (404)",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/api/expenses/nonexistent-id", "host": ["{{baseUrl}}"], "path": ["api", "expenses", "nonexistent-id"] }
+      }
+    },
+    {
+      "name": "Error 4 - Unsupported Method (405)",
+      "request": {
+        "method": "DELETE",
+        "url": { "raw": "{{baseUrl}}/api/expenses", "host": ["{{baseUrl}}"], "path": ["api", "expenses"] }
+      }
+    },
+    {
+      "name": "Error 5 - Unknown Path (404)",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/api/unknown", "host": ["{{baseUrl}}"], "path": ["api", "unknown"] }
+      }
+    }
+  ]
+}
